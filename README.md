@@ -134,3 +134,9 @@ claude/omp-review/omp-review.mjs  runner: builds the brief, spawns omp, prints t
 omp/ask-claude.ts                 OMP extension that registers ask_claude
 install.mjs                       copies both into place
 ```
+
+## License
+
+GPLv3, the full text in [LICENSE](LICENSE). It is a copyleft license: if you distribute a modified copy, that copy has to stay GPLv3 and carry its source. Running it locally, or forking it on GitHub without shipping binaries, puts no extra obligation on you.
+
+If you use this and it saves you work, [buy me a coffee](https://ko-fi.com/distantsoil).
