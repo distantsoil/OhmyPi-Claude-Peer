@@ -1,4 +1,6 @@
-# omp-claude-peer
+# OhmyPi-Claude-Peer
+
+[![Buy me a coffee at ko-fi.com](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/distantsoil)
 
 Ask OMP (Oh My Pi) and Claude Code to review each other's work, using the subscriptions you already pay for.
 
@@ -138,5 +140,3 @@ install.mjs                       copies both into place
 ## License
 
 Copyright (C) 2026 distantsoil. GPLv3, the full text in [LICENSE](LICENSE); [NOTICE](NOTICE) carries the copyright and warranty statement. It is a copyleft license: if you distribute a modified copy, that copy has to stay GPLv3, keep the copyright notice, and carry its source. Running it locally, or forking it on GitHub without shipping binaries, puts no extra obligation on you.
-
-If you use this and it saves you work, [buy me a coffee](https://ko-fi.com/distantsoil).
