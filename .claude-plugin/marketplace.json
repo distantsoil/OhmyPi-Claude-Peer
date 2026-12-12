@@ -1,0 +1,14 @@
+{
+  "name": "ohmy-pi-claude-peer",
+  "description": "Cross-model review between OMP and Claude Code.",
+  "owner": {
+    "name": "distantsoil"
+  },
+  "plugins": [
+    {
+      "name": "omp-review",
+      "source": "./claude",
+      "description": "Have OMP review this on a chosen model, read-only, from inside Claude Code."
+    }
+  ]
+}

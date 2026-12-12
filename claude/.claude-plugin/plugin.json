@@ -1,0 +1,10 @@
+{
+  "name": "omp-review",
+  "description": "Have OMP review this on a chosen model, read-only, from inside Claude Code.",
+  "version": "1.0.0",
+  "author": {
+    "name": "distantsoil"
+  },
+  "homepage": "https://github.com/distantsoil/OhmyPi-Claude-Peer",
+  "license": "GPL-3.0"
+}

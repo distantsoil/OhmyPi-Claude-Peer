@@ -26,21 +26,36 @@ If you use [pi-claude-bridge](https://github.com/elidickinson/pi-claude-bridge):
 
 ## Install
 
+Two halves, installed separately.
+
+### Claude Code: as a plugin
+
+```
+/plugin install omp-review --marketplace distantsoil/OhmyPi-Claude-Peer
+```
+
+From the UI, the same thing: `/plugin` → Add marketplace → Add from repository → `distantsoil/OhmyPi-Claude-Peer`, then install `omp-review`.
+
+Claude approves the skill once on first use; the skill's own `allowed-tools` covers reading and running its runner, so no settings edits are needed. Its slash command is namespaced, `/omp-review:omp-review`; plain language works regardless.
+
+### OMP: the extension
+
 ```sh
 git clone https://github.com/distantsoil/OhmyPi-Claude-Peer
+node OhmyPi-Claude-Peer/install.mjs --omp-only
+```
+
+That copies `ask-claude.ts` to `~/.omp/agent/extensions/`.
+
+### Or install both from the clone
+
+```sh
 node OhmyPi-Claude-Peer/install.mjs
 ```
 
-`node install.mjs --dry-run` prints the paths without touching anything. `--no-permissions` skips the settings change.
+This also places the skill in `~/.claude/skills/omp-review/` and adds `Skill(omp-review)` and `Bash(node:*)` to `permissions.allow` in `~/.claude/settings.json`, which is the route for machines without plugin access. `--dry-run` prints the paths, `--no-permissions` skips the settings change, and `--omp-only` installs just the OMP half. If `settings.json` contains comments, the installer leaves it alone and prints the two lines to add by hand, since rewriting it would drop them.
 
-The installer writes two things:
-
-| Path | What it is |
-| --- | --- |
-| `~/.claude/skills/omp-review/` | Claude Code skill and its runner |
-| `~/.omp/agent/extensions/ask-claude.ts` | OMP tool `ask_claude` |
-
-and adds `Skill(omp-review)` and `Bash(node:*)` to `permissions.allow` in `~/.claude/settings.json`. The second lets the skill start its runner; skip it and Claude asks once at first use. If that file contains comments, the installer leaves it alone and prints the two lines to add by hand, because rewriting it would drop the comments.
+Pick one Claude Code route, not both: if you switch to the plugin, delete `~/.claude/skills/omp-review` so Claude does not carry two copies of the skill.
 
 Before you start: `claude auth login` needs to have run once, and OMP needs at least one provider logged in (`omp models` shows what is available). Then restart OMP and run `/reload` in Claude Code.
 
@@ -52,13 +67,15 @@ Plain language is enough. The skill matches phrasings like "have OMP on <model> 
 Have OMP on grok-4.6 review the parser change.
 ```
 
-The skill runs:
+The skill runs its runner with the brief on stdin:
 
 ```sh
-node ~/.claude/skills/omp-review/omp-review.mjs --model grok-4.6 --diff <<'BRIEF'
+node <skill_dir>/omp-review.mjs --model grok-4.6 --diff <<'BRIEF'
 Review src/parse.ts; the change is in the diff. Focus on the error path.
 BRIEF
 ```
+
+`<skill_dir>` is `~/.claude/skills/omp-review` after the script install, or the plugin's skills folder after a marketplace install.
 
 Flags:
 
@@ -122,8 +139,16 @@ Neither reviewer can run tests or `git`. Anything they need has to be in the pro
 
 ## Remove
 
+Plugin install: `/plugin uninstall omp-review@ohmy-pi-claude-peer`, then `/plugin marketplace remove ohmy-pi-claude-peer`.
+
+Script install: remove the two paths and the two allow rules.
+
 ```sh
-rm -rf ~/.claude/skills/omp-review ~/.omp/agent/extensions/ask-claude.ts
+rm -rf ~/.claude/skills/omp-review
+```
+
+```sh
+rm -f ~/.omp/agent/extensions/ask-claude.ts
 ```
 
 Then delete `"Skill(omp-review)"` and `"Bash(node:*)"` from `permissions.allow` in `~/.claude/settings.json`.
@@ -131,10 +156,12 @@ Then delete `"Skill(omp-review)"` and `"Bash(node:*)"` from `permissions.allow` 
 ## Layout
 
 ```
-claude/omp-review/SKILL.md        skill text that tells Claude when and how to call OMP
-claude/omp-review/omp-review.mjs  runner: builds the brief, spawns omp, prints the answer
-omp/ask-claude.ts                 OMP extension that registers ask_claude
-install.mjs                       copies both into place
+.claude-plugin/marketplace.json        marketplace entry so Claude Code can install the plugin
+claude/.claude-plugin/plugin.json      the plugin's own manifest
+claude/skills/omp-review/SKILL.md      skill text that tells Claude when and how to call OMP
+claude/skills/omp-review/omp-review.mjs  runner: builds the brief, spawns omp, prints the answer
+omp/ask-claude.ts                      OMP extension that registers ask_claude
+install.mjs                            copies the extension, and the skill for script installs
 ```
 
 ## License

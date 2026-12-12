@@ -17,7 +17,7 @@ node "<skill_dir>/omp-review.mjs" --model <model> [--diff] [--thinking high] <<'
 BRIEF
 ```
 
-Resolve `<skill_dir>` to the directory holding this SKILL.md (`~/.claude/skills/omp-review`).
+Resolve `<skill_dir>` to the directory holding this SKILL.md: `~/.claude/skills/omp-review` after the script install, or the plugin's skills folder when installed from the marketplace.
 
 ## Choosing the model
 
