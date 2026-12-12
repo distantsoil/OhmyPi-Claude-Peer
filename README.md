@@ -25,8 +25,8 @@ If you use [pi-claude-bridge](https://github.com/elidickinson/pi-claude-bridge):
 ## Install
 
 ```sh
-git clone https://github.com/YOURNAME/omp-claude-peer
-node omp-claude-peer/install.mjs
+git clone https://github.com/distantsoil/OhmyPi-Claude-Peer
+node OhmyPi-Claude-Peer/install.mjs
 ```
 
 `node install.mjs --dry-run` prints the paths without touching anything. `--no-permissions` skips the settings change.
