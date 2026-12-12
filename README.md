@@ -137,6 +137,6 @@ install.mjs                       copies both into place
 
 ## License
 
-GPLv3, the full text in [LICENSE](LICENSE). It is a copyleft license: if you distribute a modified copy, that copy has to stay GPLv3 and carry its source. Running it locally, or forking it on GitHub without shipping binaries, puts no extra obligation on you.
+Copyright (C) 2026 distantsoil. GPLv3, the full text in [LICENSE](LICENSE); [NOTICE](NOTICE) carries the copyright and warranty statement. It is a copyleft license: if you distribute a modified copy, that copy has to stay GPLv3, keep the copyright notice, and carry its source. Running it locally, or forking it on GitHub without shipping binaries, puts no extra obligation on you.
 
 If you use this and it saves you work, [buy me a coffee](https://ko-fi.com/distantsoil).
